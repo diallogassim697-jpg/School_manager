@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student }} | School Manager{% endblock %}
+
+{% block content %}
+<h2>{{ student }}</h2>
+<dl>
+    <dt>Email</dt><dd>{{ student.email }}</dd>
+    <dt>Classe</dt><dd>{{ student.classe }}</dd>
+    <dt>Statut</dt><dd>{{ student.active|yesno:"Actif,Inactif" }}</dd>
+    <dt>Téléphone</dt><dd>{{ student.phone|default:"Non renseigné" }}</dd>
+    <dt>Date de naissance</dt><dd>{{ student.birth_date|default:"Non renseignée" }}</dd>
+</dl>
+<p>
+    <a class="button-link" href="{% url 'students:update' student.id %}">Modifier</a>
+    <a class="button-link button-danger" href="{% url 'students:delete' student.id %}">Supprimer</a>
+    <a href="{% url 'students:list' %}">Retour à la liste</a>
+</p>
+{% endblock %}

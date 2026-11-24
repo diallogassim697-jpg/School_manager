@@ -1,0 +1,157 @@
+:root {
+    --primary: #2563eb;
+    --secondary: #2563eb;
+    --accent: #ffb000;
+    --primary-fg: #ffffff;
+
+    --body-fg: #172554;
+    --body-bg: #f3f6ff;
+    --body-quiet-color: #475569;
+    --body-medium-color: #334155;
+    --body-loud-color: #0f172a;
+
+    --header-color: #ffffff;
+    --header-branding-color: #ffb000;
+    --header-bg: #2563eb;
+    --header-link-color: #ffffff;
+
+    --breadcrumbs-fg: #dbeafe;
+    --breadcrumbs-link-fg: #ffffff;
+    --breadcrumbs-bg: #2563eb;
+
+    --link-fg: #2563eb;
+    --link-hover-color: #c2410c;
+    --link-selected-fg: #1238b0;
+
+    --hairline-color: #cbd8f5;
+    --border-color: #cbd8f5;
+
+    --message-debug-bg: #e2e8f0;
+    --message-info-bg: #dbeafe;
+    --message-success-bg: #dbeafe;
+    --message-warning-bg: #fff0c2;
+    --message-error-bg: #fee2e2;
+
+    --darkened-bg: #eff6ff;
+    --selected-bg: #dbeafe;
+    --selected-row: #fff0c2;
+
+    --button-fg: #ffffff;
+    --button-bg: #c2410c;
+    --button-hover-bg: #9a3412;
+    --default-button-bg: #c2410c;
+    --default-button-hover-bg: #9a3412;
+    --close-button-bg: #2563eb;
+    --close-button-hover-bg: #1238b0;
+    --object-tools-fg: #ffffff;
+    --object-tools-bg: #2563eb;
+    --object-tools-hover-bg: #1238b0;
+}
+
+body {
+    background: var(--body-bg);
+}
+
+#content {
+    border: 1px solid rgb(255 255 255 / 70%);
+    border-radius: 18px;
+    background: linear-gradient(135deg, #2563eb 0%, #1238b0 100%);
+    box-shadow: 0 18px 50px rgb(23 37 84 / 20%);
+}
+
+#content > h1,
+#content > h2,
+#content #content-main > h1,
+#content .titles h1 {
+    color: #ffffff;
+}
+
+#nav-sidebar {
+    border-radius: 14px;
+}
+
+html[data-theme="dark"] {
+    --primary: #2563eb;
+    --primary-fg: #ffffff;
+    --body-fg: #e5edff;
+    --body-bg: #111b34;
+    --body-quiet-color: #a8b8d8;
+    --body-medium-color: #cbd5e1;
+    --body-loud-color: #ffffff;
+    --header-color: #ffffff;
+    --header-branding-color: #ffbf00;
+    --header-bg: #2563eb;
+    --header-link-color: #ffffff;
+    --breadcrumbs-fg: #dbeafe;
+    --breadcrumbs-link-fg: #ffffff;
+    --breadcrumbs-bg: #1238b0;
+    --link-fg: #93c5fd;
+    --link-hover-color: #ffbf00;
+    --link-selected-fg: #93c5fd;
+    --hairline-color: #334155;
+    --border-color: #475569;
+    --message-info-bg: #1e3a8a;
+    --message-success-bg: #1e40af;
+    --message-warning-bg: #5b4512;
+    --message-error-bg: #581c1c;
+    --darkened-bg: #172554;
+    --selected-bg: #1e3a8a;
+    --selected-row: #3b3215;
+    --button-bg: #c2410c;
+    --button-hover-bg: #9a3412;
+    --default-button-bg: #c2410c;
+    --default-button-hover-bg: #9a3412;
+    --close-button-bg: #2563eb;
+    --close-button-hover-bg: #1238b0;
+    --object-tools-bg: #2563eb;
+    --object-tools-hover-bg: #1238b0;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] #content {
+    background: linear-gradient(135deg, #2563eb 0%, #1238b0 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-theme="auto"] {
+        --primary: #2563eb;
+        --primary-fg: #ffffff;
+        --body-fg: #e5edff;
+        --body-bg: #111b34;
+        --body-quiet-color: #a8b8d8;
+        --body-medium-color: #cbd5e1;
+        --body-loud-color: #ffffff;
+        --header-color: #ffffff;
+        --header-branding-color: #ffbf00;
+        --header-bg: #2563eb;
+        --header-link-color: #ffffff;
+        --breadcrumbs-fg: #dbeafe;
+        --breadcrumbs-link-fg: #ffffff;
+        --breadcrumbs-bg: #1238b0;
+        --link-fg: #93c5fd;
+        --link-hover-color: #ffbf00;
+        --link-selected-fg: #93c5fd;
+        --hairline-color: #334155;
+        --border-color: #475569;
+        --message-info-bg: #1e3a8a;
+        --message-success-bg: #1e40af;
+        --message-warning-bg: #5b4512;
+        --message-error-bg: #581c1c;
+        --darkened-bg: #172554;
+        --selected-bg: #1e3a8a;
+        --selected-row: #3b3215;
+        --button-bg: #c2410c;
+        --button-hover-bg: #9a3412;
+        --default-button-bg: #c2410c;
+        --default-button-hover-bg: #9a3412;
+        --close-button-bg: #2563eb;
+        --close-button-hover-bg: #1238b0;
+        --object-tools-bg: #2563eb;
+        --object-tools-hover-bg: #1238b0;
+    }
+
+    html[data-theme="auto"] body,
+    html[data-theme="auto"] #content {
+        background: linear-gradient(135deg, #2563eb 0%, #1238b0 100%);
+    }
+}

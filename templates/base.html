@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    {% load static %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1238b0">
+    <title>{% block title %}School Manager{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=9">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="{% url 'pages:home' %}">
+                <span class="brand-mark" aria-hidden="true">S</span>
+                <span>School<span class="brand-light">Manager</span></span>
+            </a>
+            <nav class="site-nav" aria-label="Navigation principale">
+            <a href="{% url 'pages:home' %}">Accueil</a>
+            <a href="{% url 'students:list' %}">Étudiants</a>
+            <a href="{% url 'teachers:list' %}">Enseignants</a>
+            <a href="{% url 'pages:about' %}">À propos</a>
+            <a class="nav-admin" href="{% url 'admin:index' %}">Administration <span aria-hidden="true">↗</span></a>
+            </nav>
+        </div>
+    </header>
+    <main class="page-content">
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <span>School Manager</span>
+        <span>Gestion scolaire, simplement.</span>
+    </footer>
+</body>
+</html>

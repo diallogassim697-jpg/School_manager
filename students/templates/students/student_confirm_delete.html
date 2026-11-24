@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Supprimer {{ student }}{% endblock %}
+
+{% block content %}
+    <h2>Supprimer {{ student }} ?</h2>
+    <p>Cette action est définitive : la fiche sera effacée de la base.</p>
+    <form method="post" class="crud-form delete-form">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="button-danger">Oui, supprimer</button>
+            <a href="{% url 'students:detail' student.id %}">Annuler</a>
+        </div>
+    </form>
+{% endblock %}

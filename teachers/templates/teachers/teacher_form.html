@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} · School Manager{% endblock %}
+
+{% block content %}
+    <h2>{{ title }}</h2>
+    <form method="post" class="crud-form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <div class="field">
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+        <div class="form-actions">
+            <button type="submit">Enregistrer</button>
+            <a href="{% url 'teachers:list' %}">Annuler</a>
+        </div>
+    </form>
+{% endblock %}
