@@ -2,6 +2,11 @@
 
 Application Django de gestion des étudiants et des enseignants avec SQLite.
 
+## Réalisé par
+
+- Nom : Algassimou Diallo
+- Classe : APD7
+
 ## Première configuration (PowerShell)
 
 Générez une clé secrète une seule fois pour votre compte Windows. La clé n'est
