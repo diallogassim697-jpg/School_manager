@@ -1,11 +1,10 @@
-from django.shortcuts import render
-
-# Create your views here.
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 
 from students.models import Student
 
 
+@login_required
 def home(request):
     context = {
         "school_name": "ISEP-AT — Institut Supérieur d'Enseignement Professionnel Amadou Trawaré de Diamniadio",

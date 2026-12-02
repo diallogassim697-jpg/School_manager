@@ -4,7 +4,9 @@
 
 {% block content %}
 <h2>Étudiants</h2>
+{% if perms.students.add_student %}
 <p><a class="button-link" href="{% url 'students:create' %}">+ Inscrire un étudiant</a></p>
+{% endif %}
 <form method="get">
     <label for="q">Rechercher un nom ou un prénom</label>
     <input id="q" type="text" name="q" value="{{ query }}" placeholder="Nom ou prénom">

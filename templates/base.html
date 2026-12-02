@@ -21,6 +21,15 @@
             <a href="{% url 'teachers:list' %}">Enseignants</a>
             <a href="{% url 'pages:about' %}">À propos</a>
             <a class="nav-admin" href="{% url 'admin:index' %}">Administration <span aria-hidden="true">↗</span></a>
+            {% if user.is_authenticated %}
+                <span>Bonjour {{ user.username }}</span>
+                <form method="post" action="{% url 'accounts:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Se déconnecter</button>
+                </form>
+            {% else %}
+                <a href="{% url 'accounts:login' %}">Se connecter</a>
+            {% endif %}
             </nav>
         </div>
     </header>

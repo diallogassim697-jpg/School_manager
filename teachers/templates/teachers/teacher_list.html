@@ -4,14 +4,29 @@
 
 {% block content %}
 <h2>Enseignants</h2>
+{% if perms.teachers.add_teacher %}
 <p><a class="button-link" href="{% url 'teachers:create' %}">+ Ajouter un enseignant</a></p>
+{% endif %}
 {% if teachers %}
 <div class="table-wrap">
 <table>
-    <thead><tr><th>Nom</th><th>Prénom</th><th>Matière</th><th>Email</th></tr></thead>
+    <thead><tr><th>Nom</th><th>Prénom</th><th>Matière</th><th>Email</th><th>Actions</th></tr></thead>
     <tbody>
     {% for teacher in teachers %}
-        <tr><td>{{ teacher.last_name }}</td><td>{{ teacher.first_name }}</td><td>{{ teacher.subject }}</td><td>{{ teacher.email }}</td></tr>
+        <tr>
+            <td>{{ teacher.last_name }}</td>
+            <td>{{ teacher.first_name }}</td>
+            <td>{{ teacher.subject }}</td>
+            <td>{{ teacher.email }}</td>
+            <td>
+                {% if perms.teachers.change_teacher %}
+                    <a href="{% url 'teachers:update' teacher.id %}">Modifier</a>
+                {% endif %}
+                {% if perms.teachers.delete_teacher %}
+                    <a href="{% url 'teachers:delete' teacher.id %}">Supprimer</a>
+                {% endif %}
+            </td>
+        </tr>
     {% endfor %}
     </tbody>
 </table>

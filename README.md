@@ -33,6 +33,23 @@ Ouvrir `http://127.0.0.1:8000/admin/` pour ajouter et gérer les
 `/teachers/`. Pour créer un compte administrateur la première fois, lancez
 `python manage.py createsuperuser`.
 
+## Connexion et permissions
+
+Connectez-vous sur `/accounts/login/`. Les pages d'accueil, étudiants et
+enseignants nécessitent une connexion ; la page `/about/` reste publique.
+Dans l'administration, créez les groupes et attribuez les permissions Django
+suivantes, puis ajoutez chaque compte au groupe approprié :
+
+| Groupe | Étudiants | Enseignants |
+| --- | --- | --- |
+| Consultation | `view_student` | `view_teacher` |
+| Enseignants | `view_student`, `add_student`, `change_student` | `view_teacher`, `add_teacher`, `change_teacher` |
+| Direction | `view_student`, `add_student`, `change_student`, `delete_student` | `view_teacher`, `add_teacher`, `change_teacher`, `delete_teacher` |
+
+Les emails des enseignants doivent utiliser le domaine `@isepat.edu.sn`.
+L'ajout, la modification et la suppression sont aussi contrôlés côté serveur ;
+la suppression nécessite une confirmation par formulaire POST.
+
 La base locale `db.sqlite3` est créée par les migrations et ignorée par Git.
 Les modèles et l'historique du schéma se trouvent dans les applications
 `students` et `teachers`.

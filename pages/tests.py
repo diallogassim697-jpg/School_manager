@@ -1,5 +1,7 @@
 from pathlib import Path
 
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Permission
 from django.contrib.staticfiles.finders import find
 from django.test import TestCase
 from django.urls import reverse
@@ -10,6 +12,18 @@ from teachers.models import Teacher
 
 class SchoolManagerPageTests(TestCase):
     def setUp(self):
+        user = get_user_model().objects.create_user(
+            username="consultation",
+            password="secure-test-password",
+        )
+        user.user_permissions.set(
+            Permission.objects.filter(
+                content_type__app_label__in=["students", "teachers"],
+                codename__in=["view_student", "view_teacher"],
+            )
+        )
+        self.client.force_login(user)
+
         Student.objects.create(
             first_name="Aminata",
             last_name="Diallo",
@@ -19,12 +33,12 @@ class SchoolManagerPageTests(TestCase):
         Teacher.objects.create(
             first_name="Moussa",
             last_name="Ndiaye",
-            email="moussa@example.test",
+            email="moussa@isepat.edu.sn",
             subject="Mathématiques",
         )
 
     def test_homepage_shows_live_student_counts(self):
-        with self.assertNumQueries(2):
+        with self.assertNumQueries(4):
             response = self.client.get(reverse("pages:home"))
 
         self.assertEqual(response.status_code, 200)
@@ -43,9 +57,9 @@ class SchoolManagerPageTests(TestCase):
         self.assertTrue(Path(stylesheet).is_file())
 
     def test_student_and_teacher_lists_show_saved_records(self):
-        with self.assertNumQueries(1):
+        with self.assertNumQueries(5):
             students_response = self.client.get(reverse("students:list"))
-        with self.assertNumQueries(1):
+        with self.assertNumQueries(5):
             teachers_response = self.client.get(reverse("teachers:list"))
 
         self.assertContains(students_response, "Aminata")
